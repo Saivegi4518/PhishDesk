@@ -9,3 +9,9 @@ fs.mkdirSync('dist/server',{recursive:true})
 fs.mkdirSync('dist/.openai',{recursive:true})
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
 fs.writeFileSync('dist/server/index.js','const assets='+JSON.stringify(assets)+';\n'+read('web/engine.js').replace(/if\(typeof module.*$/m,'')+'\n'+read('worker/api.js'))
+
+fs.rmSync('public',{recursive:true,force:true})
+fs.cpSync('web','public',{recursive:true})
+for(const file of ['Offline.html','Present.html','Example.png','START-HERE.txt']){
+ fs.copyFileSync(file,'public/'+file)
+}
