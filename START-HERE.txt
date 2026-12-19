@@ -1,0 +1,71 @@
+-+
++PHISHDESK  |  NSRIT student project
+
+Submission link
+https://phishdesk-nsrit-campus.tealtoast512.chatgpt.site/
+
+Practice with fictional examples, no account required
+https://phishdesk-nsrit-campus.tealtoast512.chatgpt.site/demo
+
+Live campus display
+https://phishdesk-nsrit-campus.tealtoast512.chatgpt.site/#display
+
+Use fictional messages and images only. This project is independent of NSRIT.
+Open Present.html to show judges the two QR codes. Use Offline.html if Wi-Fi fails.
+Practice and offline submissions stay in that browser. The live site uses shared storage.
+
+THREE-MINUTE LIVE DEMO
+
+Before you start, sign in to the live site on two devices. Use separate ChatGPT
+accounts. The site owner's account is the reviewer. A teammate signs in as
+a student. On a third screen, open the live campus display. If you cannot sign
+in, choose Try full demo and run all roles in one browser.
+
+0:00–1:00 | Student
+"Two students receive the same internship offer. It asks for a refundable
+fee before they can start. How can they warn the campus without circulating
+the link again?"
+Choose New report, Try example, optionally attach Example.png, Analyze message.
+Show the payment and urgency warnings. Explain that the local classifier
+suggests a topic. The rule score does not prove fraud. Submit and copy the ID.
+Repeat with the same link or let another signed-in teammate report it.
+Practice mode already has the first report, so submit just once there.
+
+1:00–2:00 | Reviewer
+Open Reviewer and find the matching case. Show the two IDs and the evidence.
+"The reviewer checks both submissions together. This example is fictional."
+Choose Scam, explain the fee request in the notes and confirm. If a case
+changes mid-review, reopen it to check the latest evidence before deciding.
+No one should share their sign-in details with the team or judges.
+
+2:00–3:00 | Campus impact
+Show the warning on the matching live board. Visible pages check for changes
+every four seconds. Find the student's original report by ID on the signed-in
+student device. Show the category chart and a quiz question.
+"Two submissions produced one warning. The student's screenshot, original
+message, link, notes and tracking ID never appear on that public warning."
+If asked about false positives, show how changing the verdict to Suspicious
+removes the public alert.
+
+LOCAL DEVELOPMENT
+Use Node.js 24. Extract the whole ZIP and open a terminal in this folder.
+Run node local.mjs and open the address it prints. The local test bar lets
+you switch between Alice, Bob, reviewer and guest. These are simulated identities
+for testing only. They do not sign in to any live account. Local data starts
+empty and disappears when the server stops. Press Ctrl+C to stop.
+Run node build.mjs and then node --test test.mjs to run six automated checks.
+
+PROJECT MAP
+web/ contains the UI, rules, small Naive Bayes classifier and vector campus.
+The classifier uses 30 fictional English examples, with no accuracy guarantee.
+worker/api.js authorizes reports, private uploads, review decisions and alerts.
+drizzle/ contains the D1 migration. build.mjs packages the Worker without
+local test code. web/ contains the Inter and Lucide license files.
+For a separate deployment use a Sites Worker, D1 binding DB and R2 binding
+BUCKET. Configure PHISHDESK_REVIEWER as a secret containing the owner's
+verified sign-in email. Sites provides authenticated identity headers.
+Never expose the local simulator as a public server. No secrets are included.
+
+This is a hackathon build. Before using actual student data, arrange institutional
+approval, access and retention policies, monitoring and privacy review.
+Only submit work developed inside the organizer's permitted event window.
